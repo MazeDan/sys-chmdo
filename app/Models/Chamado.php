@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Chamado extends Model
+{
+    protected $fillable = [
+    'titulo',
+    'descricao',
+    'setor',
+    'patrimonio',
+    'status'
+];
+
+public function comments()
+{
+    return $this->hasMany(ChamadoComment::class);
+}
+
+}
