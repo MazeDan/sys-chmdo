@@ -43,15 +43,13 @@ class ChamadosTable
                     ->color('gray')
                     ->icon('heroicon-o-hashtag'),
 
-                
-
-                     TextColumn::make('patrimonio')
-                    ->label('Patrimônio')
-                    ->searchable()
-                    ->copyable()
-                    ->badge()
-                    ->color('gray')
-                    ->icon('heroicon-o-hashtag'),
+    TextColumn::make('tecnico.name')
+    ->label('Técnico')
+    ->badge()
+    ->color('info')
+    ->icon('heroicon-o-user')
+    ->placeholder('Não atribuído')
+    ->searchable(),
 
                 TextColumn::make('status')
                     ->label('Status')
@@ -110,15 +108,27 @@ class ChamadosTable
 
 
                     
-                Action::make('assumir')
-            
-                    ->action(function ($record) {
-                    $record->update([
-                        'tecnico_id' => auth()->id(),
-                        'status' => 'em_andamento',
-                    ]);
-                })      ->visible(fn ($record) =>
-                         $record->tecnico_id === null),
+   Action::make('assumir')
+
+    ->label('Assumir')
+
+    ->icon('heroicon-o-user-plus')
+
+    ->color('info')
+
+    ->action(function ($record) {
+
+        $record->update([
+            'tecnico_id' => auth()->id(),
+            'status' => 'em_andamento',
+        ]);
+    })
+
+    ->visible(fn ($record) =>
+
+        $record->tecnico_id === null
+
+    ),
 
                 Action::make('em_andamento')
                         ->label('Em andamento')
@@ -145,11 +155,14 @@ class ChamadosTable
 
             $record->update([
                 'status' => 'resolvido',
+                
             ]);
         })
 
         ->visible(fn ($record) =>
             $record->status !== 'resolvido'
+                && $record->tecnico_id === auth()->id()
+
         ),
 
         

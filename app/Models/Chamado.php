@@ -11,7 +11,9 @@ class Chamado extends Model
     'descricao',
     'setor',
     'patrimonio',
-    'status'
+    'status',
+        'tecnico_id',
+
 ];
 
 public function comments()
