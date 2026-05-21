@@ -10,6 +10,8 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
+use Filament\Actions\Action;
+
 
 class ChamadosTable
 {
@@ -17,6 +19,8 @@ class ChamadosTable
     {
         return $table
             ->columns([
+
+            
                 TextColumn::make('titulo')
                     ->label('Título')
                     ->searchable()
@@ -93,6 +97,57 @@ class ChamadosTable
 
                 EditAction::make()
                     ->label('Editar'),
+
+                Action::make('em_andamento')
+                        ->label('Em andamento')
+                        ->icon('heroicon-o-clock')
+                        ->color('warning')
+
+                        ->action(function ($record) {
+
+                            $record->update([
+                                'status' => 'em_andamento',
+                            ]);
+                        })
+
+                        ->visible(fn ($record) =>
+                            $record->status !== 'em_andamento'
+                        ),
+
+                        Action::make('resolver')
+        ->label('Resolver')
+        ->icon('heroicon-o-check-circle')
+        ->color('success')
+
+        ->action(function ($record) {
+
+            $record->update([
+                'status' => 'resolvido',
+            ]);
+        })
+
+        ->visible(fn ($record) =>
+            $record->status !== 'resolvido'
+        ),
+
+    Action::make('reabrir')
+        ->label('Reabrir')
+        ->icon('heroicon-o-arrow-path')
+        ->color('danger')
+
+        ->action(function ($record) {
+
+            $record->update([
+                'status' => 'aberto',
+            ]);
+        })
+
+        ->visible(fn ($record) =>
+            $record->status === 'resolvido'
+        ),
+
+
+
             ])
 
             ->toolbarActions([

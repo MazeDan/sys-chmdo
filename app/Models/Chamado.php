@@ -19,4 +19,9 @@ public function comments()
     return $this->hasMany(ChamadoComment::class);
 }
 
+public function tecnico()
+{
+    return $this->belongsTo(User::class, 'tecnico_id');
+}
+
 }

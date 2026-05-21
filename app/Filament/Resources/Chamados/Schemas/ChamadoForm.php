@@ -26,6 +26,14 @@ class ChamadoForm
                     ->options(['aberto' => 'Aberto', 'em_andamento' => 'Em andamento', 'resolvido' => 'Resolvido'])
                     ->default('aberto')
                     ->required(),
+                    Select::make('tecnico_id')
+    ->relationship(
+        'tecnico',
+        'name',
+        fn ($query) =>
+            $query->where('role', 'tecnico')
+    )
+    ->searchable()
             ]);
     }
 }

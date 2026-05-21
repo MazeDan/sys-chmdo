@@ -12,7 +12,17 @@ class ChamadoController extends Controller
      */
     public function index()
     {
-        //
+
+    return view('index', [
+
+        'tickets' => Chamado::latest()->get(),
+
+        'abertos' => Chamado::where('status', 'aberto')->count(),
+
+        'andamento' => Chamado::where('status', 'em_andamento')->count(),
+
+        'resolvidos' => Chamado::where('status', 'resolvido')->count(),
+    ]);
     }
 
     /**
