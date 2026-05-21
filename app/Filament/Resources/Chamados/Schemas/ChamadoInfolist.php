@@ -27,8 +27,14 @@ class ChamadoInfolist
                             ->markdown()
                             ->columnSpanFull()
                             ->placeholder('Sem descrição'),
+
+                                TextEntry::make('tecnico.name')
+                            ->label('Técnico responsável')
+                            ->badge()
+                            ->color('info')
+                            ->icon('heroicon-o-user')
                     ])
-                    ->columns(1),
+                    ->columns(2),
 
                 Section::make('Equipamento')
                     ->icon('heroicon-o-computer-desktop')

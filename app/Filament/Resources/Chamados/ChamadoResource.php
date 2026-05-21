@@ -51,7 +51,11 @@ class ChamadoResource extends Resource
 
         ];
     }
-
+    
+public static function canDelete($record): bool
+{
+    return auth()->user()->role === 'admin';
+}
     public static function getPages(): array
     {
         return [

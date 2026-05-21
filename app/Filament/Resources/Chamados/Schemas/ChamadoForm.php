@@ -13,27 +13,40 @@ class ChamadoForm
     {
         return $schema
             ->components([
+
                 TextInput::make('titulo')
                     ->required(),
+
                 Textarea::make('descricao')
                     ->required()
                     ->columnSpanFull(),
+
                 TextInput::make('setor')
                     ->required(),
+
                 TextInput::make('patrimonio')
                     ->required(),
+
                 Select::make('status')
-                    ->options(['aberto' => 'Aberto', 'em_andamento' => 'Em andamento', 'resolvido' => 'Resolvido'])
+                    ->options([
+                        'aberto' => 'Aberto',
+                        'em_andamento' => 'Em andamento',
+                        'resolvido' => 'Resolvido',
+                    ])
                     ->default('aberto')
                     ->required(),
-                    Select::make('tecnico_id')
-    ->relationship(
-        'tecnico',
-        'name',
-        fn ($query) =>
-            $query->where('role', 'tecnico')
-    )
-    ->searchable()
+
+                Select::make('tecnico_id')
+                    ->label('Técnico responsável')
+                    ->relationship(
+                        'tecnico',
+                        'name',
+                        fn ($query) =>
+                            $query->where('role', 'tecnico')
+                    )
+                    ->searchable()
+                    ->preload(),
+
             ]);
     }
 }

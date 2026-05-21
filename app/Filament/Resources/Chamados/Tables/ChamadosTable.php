@@ -43,6 +43,16 @@ class ChamadosTable
                     ->color('gray')
                     ->icon('heroicon-o-hashtag'),
 
+                
+
+                     TextColumn::make('patrimonio')
+                    ->label('Patrimônio')
+                    ->searchable()
+                    ->copyable()
+                    ->badge()
+                    ->color('gray')
+                    ->icon('heroicon-o-hashtag'),
+
                 TextColumn::make('status')
                     ->label('Status')
                     ->badge()
@@ -98,6 +108,18 @@ class ChamadosTable
                 EditAction::make()
                     ->label('Editar'),
 
+
+                    
+                Action::make('assumir')
+            
+                    ->action(function ($record) {
+                    $record->update([
+                        'tecnico_id' => auth()->id(),
+                        'status' => 'em_andamento',
+                    ]);
+                })      ->visible(fn ($record) =>
+                         $record->tecnico_id === null),
+
                 Action::make('em_andamento')
                         ->label('Em andamento')
                         ->icon('heroicon-o-clock')
@@ -130,6 +152,8 @@ class ChamadosTable
             $record->status !== 'resolvido'
         ),
 
+        
+
     Action::make('reabrir')
         ->label('Reabrir')
         ->icon('heroicon-o-arrow-path')
@@ -149,6 +173,8 @@ class ChamadosTable
 
 
             ])
+
+            
 
             ->toolbarActions([
                 BulkActionGroup::make([
